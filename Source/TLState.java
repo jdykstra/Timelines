@@ -1,7 +1,6 @@
 //	TLState.java - Represent states in Timeline's data model.
 
 import java.io.*;
-import java.util.*;
 import java.util.List;
 
 

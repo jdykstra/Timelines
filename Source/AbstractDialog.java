@@ -5,7 +5,6 @@ import java.awt.event.*;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import javax.swing.*;
-import javax.swing.event.*;
 
 public abstract class AbstractDialog extends JComponent {
 	

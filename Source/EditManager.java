@@ -10,7 +10,6 @@
 
 import java.awt.event.ActionEvent;
 import javax.swing.*;
-import javax.swing.event.UndoableEditEvent;
 import javax.swing.undo.*;
 
 public class EditManager extends UndoManager {

@@ -12,7 +12,6 @@
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeEvent;
 import java.util.*;
-import java.util.List;
 
 
 public class Selection extends HashSet<DisplayedState> implements PropertyChangeListener {

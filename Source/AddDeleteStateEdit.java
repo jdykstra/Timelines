@@ -1,7 +1,6 @@
 //	AddDeleteStateEdit.java - Represent an edit in which one or more states are added to the document.
 
 import java.util.*;
-import java.util.List;
 import javax.swing.undo.*;
 
 //	??	This can be generalized to handle state deletion, too.

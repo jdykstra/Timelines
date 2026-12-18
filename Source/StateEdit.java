@@ -1,7 +1,5 @@
 //	StateEdit.java - Represent an edit in which one or more parameters of a TLState are changed.
 
-import java.util.*;
-import java.util.List;
 import javax.swing.undo.*;
 
 public class StateEdit extends TLUndoableEdit {

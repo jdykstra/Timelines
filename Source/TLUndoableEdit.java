@@ -2,7 +2,6 @@
 
 import javax.swing.undo.*;
 import java.util.*;
-import java.util.List;
 
 //	Overview of editing mechanism:
 //	----------------------

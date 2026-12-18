@@ -1,7 +1,6 @@
 //	StateChangeEvent.java - Base class for all document changes affecting states.
 
 import java.util.*;
-import javax.swing.undo.UndoableEdit;
 
 public abstract class StateChangeEvent extends javax.swing.event.ChangeEvent {
 

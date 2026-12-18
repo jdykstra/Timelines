@@ -6,7 +6,6 @@
 //	??	This would require a mechanism to manage the shared Set values.
 
 import java.io.Serializable;
-import java.util.*;
 
 abstract class DataObj extends TimePeriod  implements Serializable {
 

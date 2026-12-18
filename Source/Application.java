@@ -4,12 +4,8 @@
 //	structure of this application are built.  The three objects in the hiearchy are Application, Document, and
 //	Window.  See the class description for TLWindow for a full discussion.
 
-import java.awt.*;
 import java.awt.event.*;
 import java.io.*;
-import java.net.URL;
-import java.net.MalformedURLException;
-import java.util.*;
 import javax.swing.*;
 
 

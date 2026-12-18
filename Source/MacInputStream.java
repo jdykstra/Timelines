@@ -1,7 +1,6 @@
 //	MacInputStream.java - A InputStream that knows data formats used on the Macintosh.
 
 import java.io.*;
-import java.util.Date;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
 

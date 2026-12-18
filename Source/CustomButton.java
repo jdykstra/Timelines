@@ -1,6 +1,5 @@
 //	CustomButton.java - Add appearance and behavior to the Swing JButton class.
 
-import java.awt.*;
 import java.beans.*;
 import javax.swing.*;
 import javax.swing.border.*;

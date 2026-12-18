@@ -1,6 +1,5 @@
 //	CustomSwingUtilities.java - Useful methods and constants for working with Swing.
 
-import javax.swing.*;
 import javax.swing.border.*;
 
 

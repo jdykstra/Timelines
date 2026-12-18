@@ -1,12 +1,7 @@
 //	ImportDialog.java - Dialog for getting information for an import command.
 
-import java.awt.*;
-import java.awt.event.*;
 import java.util.*;
-import java.util.List;
 import javax.swing.*;
-import javax.swing.border.*;
-import javax.swing.event.*;
 
 
 public class ImportDialog extends FormDialog {

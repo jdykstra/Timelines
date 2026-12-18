@@ -25,7 +25,6 @@ import java.util.*;
 import java.util.List;
 import javax.swing.*;
 import javax.swing.event.ChangeEvent;
-import javax.swing.undo.*;
 
 public class TLDocument extends CustomAbstractDocument implements Serializable {
 

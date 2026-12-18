@@ -1,7 +1,6 @@
 //	TimeEdit.java - Represent an edit in which one or more time parameters of the state are changed.
 
 import java.util.*;
-import java.util.List;
 
 public class TimeEdit extends TLUndoableEdit {
 

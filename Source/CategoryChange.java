@@ -1,6 +1,5 @@
 //	CategoryChange.java - Change events for when categories are edited in any way.
 
-import java.util.*;
 
 public class CategoryChange extends javax.swing.event.ChangeEvent  {
 

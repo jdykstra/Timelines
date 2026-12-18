@@ -2,12 +2,10 @@
 
 import java.awt.*;
 import java.util.*;
-import java.util.List;
 import javax.swing.*;
 import javax.swing.event.*;
 
 
-import java.awt.event.*;
 
 public class TimelinePane extends JComponent implements ChangeListener {
 
