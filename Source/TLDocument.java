@@ -58,7 +58,7 @@ public class TLDocument extends CustomAbstractDocument implements Serializable {
 	protected transient EditManager iEditManager;
 	
 	//	The document contents, i.e., the states in the timeline.
-	protected List iStatesByStart;				//	All states, sorted by start time
+	protected List<TLState> iStatesByStart;				//	All states, sorted by start time
 	
 	//	Attributes of the document which are user-visible.
 	protected boolean iContentLocked;				//	Data content of document is locked
@@ -89,7 +89,7 @@ public class TLDocument extends CustomAbstractDocument implements Serializable {
 
 
 	//	Trivial accessors -------------------------------------------------------------
-	public List getStatesByStartList()			{	return iStatesByStart;				}
+	public List<TLState> getStatesByStartList()			{	return iStatesByStart;				}
 	public DefinedCategorySet getDefinedCategories()	{	return iDefinedCategories;			}
 	public boolean isContentLocked()				{	return iContentLocked;			}
 	public ConcreteTimePeriod getDocTimePeriod()	{	return iDocTimeRange;			}
@@ -193,7 +193,7 @@ public class TLDocument extends CustomAbstractDocument implements Serializable {
 		TLDocument doc = new TLDocument();
 		
 		//	Set the default values for an empty document.
-		doc.iStatesByStart = new ArrayList();
+		doc.iStatesByStart = new ArrayList<>();
 		doc.iContentLocked = false;
 		doc.iDefinedCategories = new DefinedCategorySet();
 		
@@ -268,7 +268,7 @@ public class TLDocument extends CustomAbstractDocument implements Serializable {
 				//	Read in the events, and store them into a List.  When we read the
 				//	states below, we link them up to their events by the index.
 				int listSize = is.readInt();
-				ArrayList eventList = new ArrayList(listSize);
+				ArrayList<TLEvent> eventList = new ArrayList<>(listSize);
 				CustomGregorianCalendar tc = new CustomGregorianCalendar();
 				for (int i = 0; i < listSize; i++){
 					TLEvent evt = new TLEvent(is);
@@ -295,7 +295,7 @@ public class TLDocument extends CustomAbstractDocument implements Serializable {
 				//	Read in the states, and sort them.
 				//	??	Is ArrayList the best implementation?  Is List the best model?
 				listSize = is.readInt();
-				iStatesByStart = new ArrayList(listSize);
+				iStatesByStart = new ArrayList<>(listSize);
 				for (int i = 0; i < listSize; i++){
 					TLState state = new TLState(is, eventList, iDefinedCategories);
 					iStatesByStart.add(state);
@@ -338,7 +338,7 @@ public class TLDocument extends CustomAbstractDocument implements Serializable {
 				//	Read in the events, and store them into a List.  When we read the
 				//	states below, we link them up to their events by the index.
 				int listSize = is.readInt();
-				ArrayList eventList = new ArrayList(listSize);
+				ArrayList<TLEvent> eventList = new ArrayList<>(listSize);
 				for (int i = 0; i < listSize; i++){
 					TLEvent evt = new TLEvent(is);
 					eventList.add(evt);
@@ -351,7 +351,7 @@ public class TLDocument extends CustomAbstractDocument implements Serializable {
 				//	??	Is ArrayList the best implementation?  Is List the best model?
 				listSize = is.readInt();
 				Debug.assertOnError(listSize * 2 == eventList.size());
-				iStatesByStart = new ArrayList(listSize);
+				iStatesByStart = new ArrayList<>(listSize);
 				int eventListIndex = 0;
 				for (int i = 0; i < listSize; i++){
 					TLState state = new TLState(is, (TLEvent)eventList.get(eventListIndex++), 
@@ -390,7 +390,7 @@ public class TLDocument extends CustomAbstractDocument implements Serializable {
 									
 		//	Write out all TLEvents, in the order they are referenced by the TLState list.
 		os.writeInt(iStatesByStart.size() * 2);
-		Iterator iter = iStatesByStart.iterator();
+		Iterator<TLState> iter = iStatesByStart.iterator();
 		while (iter.hasNext()){
 			TLState state = (TLState)iter.next();
 			state.getStartingEvent().writeTo(os);
@@ -621,7 +621,7 @@ public class TLDocument extends CustomAbstractDocument implements Serializable {
 		if (userChoseOK){
 			try {
 				File file = fc.getSelectedFile();
-				Set newStates = importer.importFromFile(this, file);
+				Set<TLState> newStates = importer.importFromFile(this, file);
 				if (newStates == null)
 					return;
 				AddDeleteStateEdit edit = new AddDeleteStateEdit(newStates, false);
@@ -642,7 +642,7 @@ public class TLDocument extends CustomAbstractDocument implements Serializable {
 	protected void searchForStringMatch(boolean findAll){
 		Debug.assertOnError(iSearchString != null);
 		int listSize = iStatesByStart.size();
-		Collection matchStates = new ArrayList();
+		Collection<TLState> matchStates = new ArrayList<>();
 		while (iSearchPosition < listSize && (findAll || matchStates.isEmpty())){
 			TLState state = (TLState)iStatesByStart.get(iSearchPosition++);
 			if (!iWindow.isShown(state))
@@ -754,8 +754,8 @@ public class TLDocument extends CustomAbstractDocument implements Serializable {
 	
 	
 	//	Add  a Set of TLStates to the document.
-	public void editAddStates(TLUndoableEdit edit, Set affectedStates){
-		Iterator iter = affectedStates.iterator();
+	public void editAddStates(TLUndoableEdit edit, Set<TLState> affectedStates){
+		Iterator<TLState> iter = affectedStates.iterator();
 		while (iter.hasNext()){
 			TLState state = (TLState)iter.next();
 			Debug.assertOnError(iStatesByStart.add(state));
@@ -766,8 +766,8 @@ public class TLDocument extends CustomAbstractDocument implements Serializable {
 	
 	
 	//	Remove a Set of TLStates from the document.
-	public void editRemoveStates(TLUndoableEdit edit, Set affectedStates){
-		Iterator iter = affectedStates.iterator();
+	public void editRemoveStates(TLUndoableEdit edit, Set<TLState> affectedStates){
+		Iterator<TLState> iter = affectedStates.iterator();
 		while (iter.hasNext()){
 			TLState state = (TLState)iter.next();
 			int indexInList = iStatesByStart.indexOf(state);
@@ -807,7 +807,7 @@ public class TLDocument extends CustomAbstractDocument implements Serializable {
 		Debug.assertOnError(!isContentLocked());
 
 		//	Remove the category from all TLStates.
-		Iterator iter = iStatesByStart.iterator();
+		Iterator<TLState> iter = iStatesByStart.iterator();
 		while (iter.hasNext()){
 			TLState state = (TLState)iter.next();
 			DefinedCategorySet.MemberSet categories = state.getCategories();
@@ -1016,7 +1016,7 @@ public class TLDocument extends CustomAbstractDocument implements Serializable {
 			return;
 			
 		//	Iterate through all states.
-		Iterator iter = iStatesByStart.iterator();
+		Iterator<TLState> iter = iStatesByStart.iterator();
 		TLState stateM = (TLState)iter.next();
 		while (iter.hasNext()){
 			TLState stateN = (TLState)iter.next();
@@ -1043,7 +1043,7 @@ public class TLDocument extends CustomAbstractDocument implements Serializable {
 			return;
 
 		//	Iterate through all states.
-		Iterator iter = iStatesByStart.iterator();
+		Iterator<TLState> iter = iStatesByStart.iterator();
 		while (iter.hasNext()){
 			TLState state = (TLState)iter.next();
 			TLEvent beginning = state.getStartingEvent();

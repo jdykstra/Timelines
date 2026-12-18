@@ -30,7 +30,7 @@ public class CategoryListDialog extends AbstractDialog {
 	
 	//	Class variables.
 	protected static JDialog iDialog;
-	protected static JList iListWidget;
+	protected static JList<Category> iListWidget;
 	
 	
 	//	Instance variables.
@@ -57,8 +57,8 @@ public class CategoryListDialog extends AbstractDialog {
 		this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
 		//	Create the category scrolling list.
-		Set cats = iDoc.getDefinedCategories();
-		iListWidget = new JList(new ListListModel(new ArrayList(cats)));
+		Set<Category> cats = iDoc.getDefinedCategories();
+		iListWidget = new JList<>(new ListListModel<>(new ArrayList<>(cats)));
 		iListWidget.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		JScrollPane sp = new JScrollPane(iListWidget);
 		sp.setBorder(new CompoundBorder(CustomButton.MARGIN_BORDER, sp.getBorder()));
@@ -115,7 +115,7 @@ public class CategoryListDialog extends AbstractDialog {
 				iDoc.editAddCategory(null, cat);
 
 				//	Update the displayed list to reflect the edit.
-				ListListModel model = (ListListModel)iListWidget.getModel();
+				ListListModel<Category> model = (ListListModel<Category>)iListWidget.getModel();
 				model.addElement(cat);				
 			}
 			catch (Throwable ex){
@@ -136,7 +136,7 @@ public class CategoryListDialog extends AbstractDialog {
 				iDoc.editDeleteCategory(null, cat);
 				
 				//	Update the displayed list to reflect the edit.
-				ListListModel model = (ListListModel)iListWidget.getModel();
+				ListListModel<Category> model = (ListListModel<Category>)iListWidget.getModel();
 				model.removeElement(cat);				
 			}
 			catch (Throwable ex){
@@ -166,7 +166,7 @@ public class CategoryListDialog extends AbstractDialog {
 				cat.setColor(newValues.iColor);
 				
 				//	Update the displayed list to reflect the edit.
-				ListListModel model = (ListListModel)iListWidget.getModel();
+				ListListModel<Category> model = (ListListModel<Category>)iListWidget.getModel();
 				model.notifyElementChanged(cat);
 			}
 			catch (Throwable ex){

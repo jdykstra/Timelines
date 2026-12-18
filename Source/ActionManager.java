@@ -36,8 +36,8 @@ public class  ActionManager extends Object {
 	
 	
 	//	Instance variables.
-	protected List iChildAMs = new ArrayList();		//	Our children
-	protected List iAllActions = new ArrayList();		//	All Actions managed by this object
+	protected List<ActionManager> iChildAMs = new ArrayList<>();		//	Our children
+	protected List<CustomAction> iAllActions = new ArrayList<>();		//	All Actions managed by this object
 
 
 	//	Add an ActionManager to our list of children.
@@ -75,7 +75,7 @@ public class  ActionManager extends Object {
 		this.updateActionEnables(iAllActions);
 
 		//	Update all Actions of our children.
-		Iterator iter = iChildAMs.iterator();
+		Iterator<ActionManager> iter = iChildAMs.iterator();
 		while (iter.hasNext()){
 			ActionManager am = (ActionManager)iter.next();
 			am.updateAllActionEnables();
@@ -92,8 +92,8 @@ public class  ActionManager extends Object {
 	//	??	Parameter should be a Set rather than a List.
 	//	??	Currently, this does nothing with child ActionManagers.
 	//	??	Adding support will wait until we understand what the need is.
-	public void updateActionEnables(List actionList){
-		Iterator iter = actionList.iterator();
+	public void updateActionEnables(List<CustomAction> actionList){
+		Iterator<CustomAction> iter = actionList.iterator();
 		while (iter.hasNext()){
 			CustomAction action = (CustomAction)iter.next();
 			action.updateEnable();

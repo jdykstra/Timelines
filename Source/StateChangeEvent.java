@@ -6,29 +6,29 @@ import javax.swing.undo.UndoableEdit;
 public abstract class StateChangeEvent extends javax.swing.event.ChangeEvent {
 
 	//	Instance variables----------------------------------------------------------------
-	protected Set iAffectedStates;
+	protected Set<TLState> iAffectedStates;
 	
 
 	//	Constructor---------------------------------------------------------------------
 	//	Constructor, for when there is a set of affected states.
-	public StateChangeEvent(Object source, Set affectedStates){
+	public StateChangeEvent(Object source, Set<TLState> affectedStates){
 		super(source);
 		
 		//	Make a copy of the affected states set, so that it remains valid for do and undo.
-		iAffectedStates = new HashSet(affectedStates);
+		iAffectedStates = new HashSet<>(affectedStates);
 	}
 	
 	
 	//	Constructor, for when there is a single affected state.
 	public StateChangeEvent(Object source, TLState affectedState){
 		super(source);
-		iAffectedStates = new HashSet(1);
+		iAffectedStates = new HashSet<>(1);
 		iAffectedStates.add(affectedState);
 	}
 	
 	
 	//	Accessors.
-	public Set getAffectedStates()		{		return iAffectedStates;			}
+	public Set<TLState> getAffectedStates()		{		return iAffectedStates;			}
 	
 	public TLState getAffectedState(){
 		Debug.assertOnError(iAffectedStates.size() == 1);

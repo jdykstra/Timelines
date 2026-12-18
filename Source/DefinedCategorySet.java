@@ -10,23 +10,23 @@
 import java.io.*;
 import java.util.*;
 
-public class DefinedCategorySet extends HashSet implements Serializable {
+public class DefinedCategorySet extends HashSet<Category> implements Serializable {
 	
 	// 	Constants ----------------------------------------------------------------------
 	protected static final int PORTABLE_STREAM_VERSION = 1;
-	protected static final Set EMPTY_SET = new HashSet();
+	protected static final Set<Category> EMPTY_SET = new HashSet<>();
 
 	//	Instance variables ----------------------------------------------------------------
 	//	This list is used only while we are reading or writing DefinedCategorySets and their related
 	//	MemberSet objects to or from a file.  The List contains the same Category objects as we do
 	//	(with the exception of the Macintosh default category, see below).  Indexes into the list are 
 	//	used in the external representation of MemberSet objects.
-	protected List iIndexedCategories;
+	protected List<Category> iIndexedCategories;
 	
 	//	iSharedMemberSets is used to manage a collection of MemberSet objects which are shared between all
 	//	data objects having the same DefinedCategorySet.  Keys into the map are Sets of Category objects;  the 
 	//	corresponding value is the shared MemberSet containing the same Category objects.
-	protected Map iSharedMemberSets = new HashMap();
+	protected Map<Set<Category>, MemberSet> iSharedMemberSets = new HashMap<>();
 	
 
 	//	Trivial accessors -----------------------------------------------------------------
@@ -44,7 +44,7 @@ public class DefinedCategorySet extends HashSet implements Serializable {
 							throws FileFormatError, IOException {
 		
 		//	Create the iIndexedCategories List.
-		iIndexedCategories = new ArrayList();
+		iIndexedCategories = new ArrayList<>();
 		
 		//	Read byte stream version number.
 		Debug.assertOnError(is.readShort() == PORTABLE_STREAM_VERSION);  //	Verify version
@@ -78,7 +78,7 @@ public class DefinedCategorySet extends HashSet implements Serializable {
 							throws FileFormatError, IOException {
 
 		//	Create the iIndexedCategories List.
-		iIndexedCategories = new ArrayList();
+		iIndexedCategories = new ArrayList<>();
 		
 		//	Read byte stream version number.
 		int version = is.readShort();
@@ -111,12 +111,12 @@ public class DefinedCategorySet extends HashSet implements Serializable {
 							throws IOException {
 							
 		//	Create a new iIndexedCategories List before we write out the Categories.
-		iIndexedCategories = new ArrayList();
+		iIndexedCategories = new ArrayList<>();
 		
 		os.writeShort(PORTABLE_STREAM_VERSION);
 		int count = this.size();
 		os.writeInt(count);
-		Iterator iter = this.iterator();
+		Iterator<Category> iter = this.iterator();
 		while (iter.hasNext()){
 			Category cat = (Category) iter.next();
 			cat.writeTo(os);
@@ -126,7 +126,7 @@ public class DefinedCategorySet extends HashSet implements Serializable {
 
 
 	//	Return a shared MemberSet object, given a Set containing Category objects.
-	public MemberSet getSharedMemberSet(Set value){
+	public MemberSet getSharedMemberSet(Set<Category> value){
 	
 		//	First try to find a cached shared value.
 		MemberSet sharedMS = (MemberSet) iSharedMemberSets.get(value);
@@ -150,7 +150,7 @@ public class DefinedCategorySet extends HashSet implements Serializable {
 	//	Return a shared MemberSet object, from the next bytes in a Macintosh byte stream.
 	public MemberSet getSharedMemberSet(MacInputStream is)
 							throws FileFormatError, IOException {
-		Set tempValue = new HashSet();
+		Set<Category> tempValue = new HashSet<>();
 
 		//	The shown categories are stored as a bit map.  Translate that into
 		//	our representation.  Ignore the default category used on Macintosh.
@@ -170,7 +170,7 @@ public class DefinedCategorySet extends HashSet implements Serializable {
 	//	Return a shared MemberSet object, from the next bytes in a portable byte stream.
 	public MemberSet getSharedMemberSet(DataInputStream is)
 							throws FileFormatError, IOException {
-		Set tempValue = new HashSet();
+		Set<Category> tempValue = new HashSet<>();
 
 		//	Read byte stream version number.
 		int version = is.readShort();
@@ -198,7 +198,7 @@ public class DefinedCategorySet extends HashSet implements Serializable {
 	//	??	to shared instances to save time and memory.
 	public class MemberSet extends Object  implements Serializable {
 	
-		protected Set iValue = new HashSet();
+		protected Set<Category> iValue = new HashSet<>();
 		
 
 		//	Return the DefinedCategorySet this is associated with.
@@ -213,7 +213,7 @@ public class DefinedCategorySet extends HashSet implements Serializable {
 			os.writeShort(PORTABLE_STREAM_VERSION);
 			int count = iValue.size();
 			os.writeInt(count);
-			Iterator iter = iValue.iterator();
+			Iterator<Category> iter = iValue.iterator();
 			while (iter.hasNext()){
 				Category cat = (Category) iter.next();
 				int memberIndex = iIndexedCategories.indexOf(cat);
@@ -224,14 +224,14 @@ public class DefinedCategorySet extends HashSet implements Serializable {
 	
 	
 		//	Return the Categories that are in this MemberSet set, as a Set.
-		public Set getAsSet(){
+		public Set<Category> getAsSet(){
 			return Collections.unmodifiableSet(iValue);
 		}
 		
 		
 		//	Remove a Category from this MemberSet.
 		public MemberSet remove(Category cat){
-			Set tempValue = new HashSet(iValue);
+			Set<Category> tempValue = new HashSet<>(iValue);
 			tempValue.remove(cat);
 			return getSharedMemberSet(tempValue);
 		}
@@ -239,7 +239,7 @@ public class DefinedCategorySet extends HashSet implements Serializable {
 		
 		//	Add a Category to this MemberSet.
 		public MemberSet add(Category cat){
-			Set tempValue = new HashSet(iValue);
+			Set<Category> tempValue = new HashSet<>(iValue);
 			tempValue.add(cat);
 			return getSharedMemberSet(tempValue);
 		}

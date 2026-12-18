@@ -13,7 +13,7 @@ public class StateAddDeleteChange extends StateChangeEvent {
 	
 	//	Constructor---------------------------------------------------------------------
 	//	Constructor, for when there is a set of affected states.
-	public StateAddDeleteChange(Object source, Set affectedStates, boolean deleting){
+	public StateAddDeleteChange(Object source, Set<TLState> affectedStates, boolean deleting){
 		super(source, affectedStates);
 		iDeleting = deleting;
 	}

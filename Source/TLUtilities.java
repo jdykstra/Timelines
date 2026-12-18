@@ -9,7 +9,7 @@ public class TLUtilities extends Object {
  	//	A Comparator that sorts Lists containing TimePeriods into ascending order by the starting moment.
 	//	These would be faster if we could just return the difference between the two values,
 	//	but Comparator.compare() is defined to return an int, not a long.
- 	public static final Comparator SORT_UP_BY_START_COMPARATOR = new Comparator(){
+	public static final Comparator<Object> SORT_UP_BY_START_COMPARATOR = new Comparator<Object>(){
 			public int compare(Object o1, Object o2){
 				long i = ((TimePeriod)o1).getPeriodStart() - ((TimePeriod)o2).getPeriodStart();
 				if (i < 0)
@@ -24,9 +24,9 @@ public class TLUtilities extends Object {
  	//	A Comparator that sorts Lists containing TimePeriods into decending order by the ending moment.
 	//	These would be faster if we could just return the difference between the two values,
 	//	but Comparator.compare() is defined to return an int, not a long.
-	public static final Comparator SORT_DOWN_BY_ENDING_COMPARATOR = new Comparator(){
-			public int compare(Object o1, Object o2){
-				long i = ((TimePeriod)o2).getPeriodEnd() - ((TimePeriod)o1).getPeriodEnd();
+	public static final Comparator<TimePeriod> SORT_DOWN_BY_ENDING_COMPARATOR = new Comparator<TimePeriod>(){
+			public int compare(TimePeriod o1, TimePeriod o2){
+				long i = o2.getPeriodEnd() - o1.getPeriodEnd();
 				if (i < 0)
 					return -1;
 				else if (i == 0)
@@ -40,10 +40,10 @@ public class TLUtilities extends Object {
  	//	of the associated TLState.
 	//	These would be faster if we could just return the difference between the two values,
 	//	but Comparator.compare() is defined to return an int, not a long.
-	public static final Comparator SORT_DOWN_BY_DURATION_COMPARATOR = new Comparator(){
-			public int compare(Object o1, Object o2){
-				TLState s1 = ((DisplayedState)o1).getState();
-				TLState s2 = ((DisplayedState)o2).getState();
+	public static final Comparator<DisplayedState> SORT_DOWN_BY_DURATION_COMPARATOR = new Comparator<DisplayedState>(){
+			public int compare(DisplayedState o1, DisplayedState o2){
+				TLState s1 = o1.getState();
+				TLState s2 = o2.getState();
 				long i = s2.getDuration() - s1.getDuration();
 				if (i < 0)
 					return -1;
@@ -57,9 +57,9 @@ public class TLUtilities extends Object {
  	//	A Comparator that sorts Lists containing DisplayObjects into ascending order by their x position.
 	//	These would be faster if we could just return the difference between the two values,
 	//	but Comparator.compare() is defined to return an int, not a long.
- 	public static final Comparator SORT_UP_BY_X_POSITION = new Comparator(){
-			public int compare(Object o1, Object o2){
-				return ((DisplayedObject)o1).getXLocation() - ((DisplayedObject)o2).getXLocation();
+	public static final Comparator<DisplayedObject> SORT_UP_BY_X_POSITION = new Comparator<DisplayedObject>(){
+			public int compare(DisplayedObject o1, DisplayedObject o2){
+				return o1.getXLocation() - o2.getXLocation();
 			}
 		};
 	

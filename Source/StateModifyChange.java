@@ -11,7 +11,7 @@ public class StateModifyChange extends StateChangeEvent {
 	
 	//	Constructor---------------------------------------------------------------------
 	//	Constructor, for when there is a set of affected states.
-	public StateModifyChange(Object source, Set affectedStates, TLState newValue){
+	public StateModifyChange(Object source, Set<TLState> affectedStates, TLState newValue){
 		super(source, affectedStates);
 		iNewValue = newValue;
 	}

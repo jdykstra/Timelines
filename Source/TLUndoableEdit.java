@@ -18,20 +18,20 @@ import java.util.List;
 public abstract class TLUndoableEdit extends AbstractUndoableEdit {
 
 	protected TLDocument iDoc;
-	protected Set iAffectedStates;
+	protected Set<TLState> iAffectedStates;
 	
 	
 	//	Constructor, for when there is a set of affected states.
-	public TLUndoableEdit(Set affectedStates){
+	public TLUndoableEdit(Set<TLState> affectedStates){
 		
 		//	Make a copy of the affected states set, so that it remains valid for do and undo.
-		iAffectedStates = new HashSet(affectedStates);
+		iAffectedStates = new HashSet<>(affectedStates);
 	}
 	
 	
 	//	Constructor, for when there is a single affected state.
 	public TLUndoableEdit(TLState affectedState){
-		iAffectedStates = new HashSet(1);
+		iAffectedStates = new HashSet<>(1);
 		iAffectedStates.add(affectedState);
 	}
 	
@@ -52,7 +52,7 @@ public abstract class TLUndoableEdit extends AbstractUndoableEdit {
 	
 	
 	//	Accessors.
-	public Set getAffectedStates()		{		return iAffectedStates;			}
+	public Set<TLState> getAffectedStates()		{		return iAffectedStates;			}
 	
 	public TLState getAffectedState(){
 		Debug.assertOnError(iAffectedStates.size() == 1);

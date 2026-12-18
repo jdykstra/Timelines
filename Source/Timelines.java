@@ -39,7 +39,7 @@ public class Timelines extends Application {
 							new TLFileFilter(FILE_EXTENSIONS ,"Timeline files (*.mtl, *.tml)");
 
 	//	Instance variables.
-	protected List iDocuments;					//	Open documents
+	protected List<TLDocument> iDocuments;					//	Open documents
 
 
 	//	Trivial accessors.
@@ -84,7 +84,7 @@ public class Timelines extends Application {
 	private Timelines(){
 		super();
 
-		iDocuments = new ArrayList();
+		iDocuments = new ArrayList<>();
 
 		//	Start all command enables in their proper states.
 		iAM.updateAllActionEnables();
@@ -119,7 +119,7 @@ public class Timelines extends Application {
 	public void doQuit(){
 
 		//	Explicitly close each open document, which gives the user a chance to save changes.
-		Iterator iter = iDocuments.iterator();
+		Iterator<TLDocument> iter = iDocuments.iterator();
 		while (iter.hasNext()){
 			TLDocument doc = (TLDocument)iter.next();
 			doc.close();

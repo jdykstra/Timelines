@@ -156,7 +156,7 @@ class CreateTracker extends Tracker {
 				newState.setCategories(dcs.new MemberSet());
 
 				//	Create the Edit object, and pass it to the document.
-				Set affectedStateSet = new HashSet();
+				Set<TLState> affectedStateSet = new HashSet<>();
 				affectedStateSet.add(newState);
 				AddDeleteStateEdit e = new AddDeleteStateEdit(affectedStateSet, false);
 				iDoc.executeEdit(e);

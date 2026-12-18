@@ -3,12 +3,12 @@
 import java.util.*;
 import javax.swing.*;
 
-public class ListListModel extends DefaultListModel {
+public class ListListModel<E> extends DefaultListModel<E> {
 
 
 	//	Constructor.
-	public ListListModel(List list){
-		Iterator iter = list.iterator();
+	public ListListModel(List<E> list){
+		Iterator<E> iter = list.iterator();
 		while (iter.hasNext())
 			addElement(iter.next());
 	}

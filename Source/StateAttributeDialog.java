@@ -22,7 +22,7 @@ public class StateAttributeDialog extends TLFormDialog {
 
 	
 	//	Class variables.
-	protected static Map sCategoryMenuMap;
+	protected static Map<JCheckBox, Category> sCategoryMenuMap;
 	
 	
 	//	Instance variables.
@@ -127,13 +127,13 @@ public class StateAttributeDialog extends TLFormDialog {
 		//	??	The compiler current as of 6/7/99 went flakey when compiling the
 		//	??	following statement.
 		//	??	Set memberCategories = (providedState != null) ? 	providedState.getCategories().getAsSet() :  null;
-		Set memberCategories = null;
+		Set<Category> memberCategories = null;
 		if (providedState != null)
 			memberCategories = providedState.getCategories().getAsSet();
 		
-		sCategoryMenuMap = new HashMap();
+		sCategoryMenuMap = new HashMap<>();
 		boolean editable = !doc.isContentLocked();
-		Iterator iter = doc.getDefinedCategories().iterator();
+		Iterator<Category> iter = doc.getDefinedCategories().iterator();
 		while (iter.hasNext()){
 		
 			//	Get the next category.
@@ -189,16 +189,16 @@ public class StateAttributeDialog extends TLFormDialog {
 	
 	
 	//	Get the current settings of the category list.
-	protected static Set getCategoryListSetting(){
+	protected static Set<Category> getCategoryListSetting(){
 	
 		//	Iterate through all of the checkbox list items.
-		Set newCategories = new HashSet();
-		Iterator iter = sCategoryMenuMap.entrySet().iterator();
+		Set<Category> newCategories = new HashSet<>();
+		Iterator<Map.Entry<JCheckBox, Category>> iter = sCategoryMenuMap.entrySet().iterator();
 		while (iter.hasNext()){
 		
 			//	If this checkbox is checked, add its corresponding category
 			//	to the set.
-			Map.Entry entry = (Map.Entry)iter.next();
+			Map.Entry<JCheckBox, Category> entry = iter.next();
 			JCheckBox cb = (JCheckBox)entry.getKey();
 			if (cb.isSelected())
 				newCategories.add(entry.getValue());

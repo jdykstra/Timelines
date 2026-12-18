@@ -15,7 +15,9 @@ import java.util.*;
 import java.util.List;
 
 
-public class Selection extends HashSet implements PropertyChangeListener {
+public class Selection extends HashSet<DisplayedState> implements PropertyChangeListener {
+
+	private static final long serialVersionUID = 4870558954988565694L;
 
 	// 	Constants ------------------------------------------------------------------------
 
@@ -43,7 +45,7 @@ public class Selection extends HashSet implements PropertyChangeListener {
 	
 	//	Method for use with subclasses of ForAllMemberClosure, above.
 	protected void doForAllMembers(ForAllMemberClosure fam){
-		Iterator iter = this.iterator();
+		Iterator<DisplayedState> iter = this.iterator();
 		while (iter.hasNext()){
 			DisplayedState obj = (DisplayedState)iter.next();
 			fam.doForEachMember(obj);
@@ -73,10 +75,10 @@ public class Selection extends HashSet implements PropertyChangeListener {
 	
 	//	Removes all DataObj's in a Set from this Selection if they are present.
 	//	??	This is ugly and inefficient.  Maybe some rethinking is necessary.
-	public void removeStates(Set states) {
+	public void removeStates(Set<TLState> states) {
 		this.repaint();
 		
-		Iterator iter = this.iterator();
+		Iterator<DisplayedState> iter = this.iterator();
 		while (iter.hasNext()){
 			DisplayedState dobj = (DisplayedState)iter.next();
 			if (states.contains(dobj.getState())){
@@ -105,7 +107,7 @@ public class Selection extends HashSet implements PropertyChangeListener {
 	
 	//	Report whether some object in this Selection is locked.
 	public boolean isLocked(){
-		Iterator iter = this.iterator();
+		Iterator<DisplayedState> iter = this.iterator();
 		while (iter.hasNext()){
 			DisplayedState obj = (DisplayedState)iter.next();
 			if (obj.getState().getLabelInfo().isLocked()){
@@ -184,7 +186,7 @@ public class Selection extends HashSet implements PropertyChangeListener {
 
 
 	//	Remove from the selection any states that are not part of the currently shown categories.
-	public void removeUnshownCategories(final Set shownCategories){
+	public void removeUnshownCategories(final Set<Category> shownCategories){
 		
 		//	Iterate through all DisplayedStates in the selection.
 		this.doForAllMembers(new ForAllMemberClosure(){
@@ -194,7 +196,7 @@ public class Selection extends HashSet implements PropertyChangeListener {
 				//	Iterate through the Categories that this state is a memeber of.
 				//	As soon as we find one that is part of the shown set, we go on
 				//	to the next state.
-				Iterator iter = state.getCategories().getAsSet().iterator();
+				Iterator<Category> iter = state.getCategories().getAsSet().iterator();
 				while (iter.hasNext()){
 					if (shownCategories.contains((Category)iter.next()))
 						return;
@@ -211,8 +213,8 @@ public class Selection extends HashSet implements PropertyChangeListener {
 	//	Return a Set containing the TLStates corresponding to the selection.
 	//	??	Was it really a good idea for Selection to store DisplayObjects rather than DataObjects?
 	//	??	Is the reasoning that a selection is per-window, and DisplayObjects are, too?
-	public Set getStates(){
-		final Set stateSet = new HashSet();
+	public Set<TLState> getStates(){
+		final Set<TLState> stateSet = new HashSet<>();
 
 		//	Iterate through all DisplayedStates in the selection.
 		this.doForAllMembers(new ForAllMemberClosure(){

@@ -35,7 +35,7 @@ class TLState extends DataObj implements Serializable {
 
 	//	Constructor for building from a Macintosh input stream.  Along with the
 	//	stream, we're passed a list of the events in the file, and a list of the defined categories.
-	public TLState(MacInputStream is, List eventList, DefinedCategorySet definedCategoryList) throws IOException, FileFormatError {
+	public TLState(MacInputStream is, List<TLEvent> eventList, DefinedCategorySet definedCategoryList) throws IOException, FileFormatError {
 
 		Debug.assertOnError(is.readShort() == 5);		//	Version number of TDataObj part
 		is.readShort();							//	2 unused bytes

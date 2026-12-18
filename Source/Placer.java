@@ -19,27 +19,27 @@ public class Placer extends Object {
 	//	The level lists are sorted in iLevelList from top to bottom of the pane.  Since we don't put
 	//	overlapping data objects in a given level, it is also true that element n ends before
 	//	element n+1 begins.
-	protected List iLevelList;					//	List of the levels;  each is also a List
+	protected List<List<DisplayedState>> iLevelList;					//	List of the levels;  each is also a List
 
 
 	//	Constructor---------------------------------------------------------------------
 	public Placer(){
-		iLevelList = new ArrayList();
+		iLevelList = new ArrayList<>();
 	}
 	 
 	 
 	//	Assign all elements of the provided display list to a level, building the level lists as we go.
-	public void assignToLevel(Set displayList){
+	public void assignToLevel(Set<DisplayedState> displayList){
 	
 	        long startTime = System.currentTimeMillis();
 		
 		//	To improve usability of the output display, try to place longer objects toward the top of the display.
 		//	Do this by pre-sorting the display objects by width.
-		List sortedDisplayList = new ArrayList(displayList);
+		List<DisplayedState> sortedDisplayList = new ArrayList<>(displayList);
 		Collections.sort(sortedDisplayList, TLUtilities.SORT_DOWN_BY_DURATION_COMPARATOR);
 
 		//	Once around for each element in the display list.
-		Iterator sortedDisplayListIter = sortedDisplayList.iterator();
+		Iterator<DisplayedState> sortedDisplayListIter = sortedDisplayList.iterator();
 		while (sortedDisplayListIter.hasNext()){
 			
 			//	Get the next DisplayedObject.
@@ -48,7 +48,7 @@ public class Placer extends Object {
 			//	Look through existing level lists for one that this will fit in.
 			//	Once around for each existing level.
 			boolean insertedIntoLevel = false;
-			Iterator levelIter = iLevelList.iterator();
+			Iterator<List<DisplayedState>> levelIter = iLevelList.iterator();
 			int levelNumber = -1;
 			while (!insertedIntoLevel && levelIter.hasNext()){
 			
@@ -56,7 +56,7 @@ public class Placer extends Object {
 				levelNumber++;
 			
 				//	See if the current display object fits in this level.
-				List curLevel = (List)levelIter.next();
+				List<DisplayedState> curLevel = levelIter.next();
 				int searchResult = Collections.binarySearch(curLevel, dObj, TLUtilities.SORT_UP_BY_X_POSITION);
 				
 				//	If searchResult is positive, there was an exact match.  This is obviously a
@@ -106,7 +106,7 @@ public class Placer extends Object {
 			//	??	Would it improve performance to specify an initialSize for the new level?
 			if (!insertedIntoLevel){
 				levelNumber++;
-				List newLevel = new ArrayList();
+				List<DisplayedState> newLevel = new ArrayList<>();
 				iLevelList.add(newLevel);
 				newLevel.add(dObj);
 			}
@@ -121,9 +121,9 @@ public class Placer extends Object {
 
 	//	Forget all assignments of objects to levels.
 	public void forgetLevelAssignments(){
-		Iterator levelIter = iLevelList.iterator();
+		Iterator<List<DisplayedState>> levelIter = iLevelList.iterator();
 		while (levelIter.hasNext()){
-			List curLevel = (List)levelIter.next();
+			List<DisplayedState> curLevel = levelIter.next();
 			curLevel.clear();
 		}
 	}
@@ -133,10 +133,10 @@ public class Placer extends Object {
 	public int getLevel(DataObj o){
 		
 		//	Once around for each level in existence.
-		Iterator iter = iLevelList.iterator();
+		Iterator<List<DisplayedState>> iter = iLevelList.iterator();
 		int levelNumber = 0;
 		while (iter.hasNext()){
-			List level = (List)iter.next();
+			List<DisplayedState> level = iter.next();
 			int searchResult = Collections.binarySearch(level, o, TLUtilities.SORT_UP_BY_START_COMPARATOR);
 			if (searchResult >= 0)
 				return levelNumber;
@@ -191,7 +191,7 @@ public class Placer extends Object {
 		int levelNum = yPositionToLevelNum(p.y);
 		if (levelNum < 0)
 			return null;
-		List level = (List)iLevelList.get(levelNum);
+		List<DisplayedState> level = iLevelList.get(levelNum);
 			
 		//	Create a dummy "probe" DisplayedState corresponding to the x position of the mouse-down.
 		//	??	This is a bit inelegant.  Among other warts, this is the only place DummyDisplayedObject

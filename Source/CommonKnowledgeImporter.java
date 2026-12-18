@@ -36,10 +36,10 @@ class CommonKnowledgeImporter extends Object implements Importer {
 	
 	
 	//	Parse the input file into an Set of TLStates
-	public Set importFromFile(TLDocument doc, File file) throws IOException {
+	public Set<TLState> importFromFile(TLDocument doc, File file) throws IOException {
 		DefinedCategorySet definedCategories = doc.getDefinedCategories();
 		TabDelimitedFileParser parser = new TabDelimitedFileParser(file, FIELD_COUNT);
-		Set newStates = new HashSet();
+		Set<TLState> newStates = new HashSet<>();
 		
 		//	Iterate through all records in the input file.
 		String[] fields = null;

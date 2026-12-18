@@ -270,7 +270,7 @@ public class DisplayedState extends DisplayedObject {
       			//	??	Following line split due to compiler bug as of 6/99.
       			//	??	Set categories = iState.getCategories().getAsSet();
       			DefinedCategorySet.MemberSet MemberSet = iState.getCategories();
-      			Set categories = MemberSet.getAsSet();
+			Set<Category> categories = MemberSet.getAsSet();
       			if (categories.size() > 0){
 		       		Category cat = (Category)categories.iterator().next();
 		         		bodyColor = cat.getColor();

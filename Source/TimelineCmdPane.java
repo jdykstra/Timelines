@@ -54,7 +54,7 @@ public class TimelineCmdPane extends TimelinePane {
 	
 		//	Iterate through the current selection, requesting a redraw of each one.
 		//	??	Is there a race here if the redraws start before we actually clear the list?
-		Iterator iter = iSelection.iterator();
+		Iterator<DisplayedState> iter = iSelection.iterator();
 		while (iter.hasNext()){
 			DisplayedState o = (DisplayedState)iter.next();
 			this.repaint(o.getXLocation(), o.getYLocation(), o.getWidth(), o.getHeight());

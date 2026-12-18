@@ -17,7 +17,7 @@ public class AddDeleteStateEdit extends TLUndoableEdit {
 	
 
 	//	Constructor ---------------------------------------------------------------------
-	public AddDeleteStateEdit(Set affectedStates, boolean deleting){
+	public AddDeleteStateEdit(Set<TLState> affectedStates, boolean deleting){
 		super(affectedStates);
 		iDeleting = deleting;
 	}
@@ -29,8 +29,8 @@ public class AddDeleteStateEdit extends TLUndoableEdit {
 		rememberDocument(doc);
 		
 		//	Set the create and modify timestamps on the states.
-		Set affectedStates = this.getAffectedStates();
-		Iterator iter = affectedStates.iterator();
+		Set<TLState> affectedStates = this.getAffectedStates();
+		Iterator<TLState> iter = affectedStates.iterator();
 		long now = System.currentTimeMillis();
 		while (iter.hasNext()){
 			TLState state = (TLState)iter.next();
@@ -50,7 +50,7 @@ public class AddDeleteStateEdit extends TLUndoableEdit {
 	public void undo() throws CannotUndoException {
 		super.undo();
 		
-		Set affectedStates = this.getAffectedStates();
+		Set<TLState> affectedStates = this.getAffectedStates();
 		if (iDeleting)
 			iDoc.editAddStates(this, affectedStates);
 		else

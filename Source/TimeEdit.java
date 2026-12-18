@@ -9,7 +9,7 @@ public class TimeEdit extends TLUndoableEdit {
 	
 	
 	//	Constructor.
-	public TimeEdit(Set affectedStates, long[] del){
+	public TimeEdit(Set<TLState> affectedStates, long[] del){
 		super(affectedStates);
 		
 		//	Use the delta array provided by our caller, without copying.

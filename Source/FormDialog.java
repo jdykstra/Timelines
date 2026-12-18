@@ -53,7 +53,7 @@ abstract class FormDialog extends Object {
 	}
 	
 	//	iFieldMap maps the label string to the Swing control for every field in the dialog.
-	protected Map iFieldMap = new HashMap();
+	protected Map<String, JComponent> iFieldMap = new HashMap<>();
 		
 	
 	//	Constructor ---------------------------------------------------------

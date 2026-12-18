@@ -21,7 +21,7 @@ public class TimelinePane extends JComponent implements ChangeListener {
 	protected TimePositionMapping iTPM;			//	Maps time to space on this pane
 	protected Placer iPlacer;					//	Arranges the contents of this pane
 	
-	protected Map iDisplayMap;					//	Maps all DisplayedStates to their TLStates
+	protected Map<DisplayedState, TLState> iDisplayMap;					//	Maps all DisplayedStates to their TLStates
 	
 
 	//	Constructor---------------------------------------------------------------------
@@ -31,7 +31,7 @@ public class TimelinePane extends JComponent implements ChangeListener {
 		iTPM = tpm;
 		
 		//	Initialize this object.
-		iDisplayMap = new HashMap();
+		iDisplayMap = new HashMap<>();
 		iPlacer = new Placer();
 		
 		//	Set up our relationships with other objects.
@@ -102,11 +102,11 @@ public class TimelinePane extends JComponent implements ChangeListener {
 	 
 	 
 	 //	Draw all data objects in a Collection.
-	 protected void drawDataObjects(Graphics g, Collection c){
+	 protected void drawDataObjects(Graphics g, Collection<DisplayedState> c){
 	 
 	 	//	Iterate through all objects, and draw each one.
 	    Rectangle clipRect = g.getClipBounds();	        
-	 	Iterator iter = c.iterator();	 	
+		Iterator<DisplayedState> iter = c.iterator();
 		while (iter.hasNext()){
 	 		DisplayedState dObj = (DisplayedState)iter.next();
 	        		dObj.draw(g, clipRect);
@@ -115,10 +115,10 @@ public class TimelinePane extends JComponent implements ChangeListener {
 	 
 	 
 	//	Request a repaint of all objects in a Collection.
-	protected void repaintDataObjects(Collection c){
+	protected void repaintDataObjects(Collection<DisplayedState> c){
 
 		//	Request a repaint of each object.
-		Iterator iter = c.iterator();
+		Iterator<DisplayedState> iter = c.iterator();
 		while (iter.hasNext()){
 			DisplayedState o = (DisplayedState)iter.next();
 			this.repaint(o.getXLocation(), o.getYLocation(), o.getWidth(), o.getHeight());
@@ -127,10 +127,10 @@ public class TimelinePane extends JComponent implements ChangeListener {
 	 
 	 
 	 //	Create DisplayObjects for the provided DataObj's, and add them to the display list.
-	 protected void addToDisplayMap(Collection dataObjectCollection){
+	 protected void addToDisplayMap(Collection<TLState> dataObjectCollection){
 	
 		//	Once around for each element in the input list.
-		Iterator iter = dataObjectCollection.iterator();
+		Iterator<TLState> iter = dataObjectCollection.iterator();
 		while (iter.hasNext()){
 			TLState state = (TLState) iter.next();
 
@@ -147,8 +147,8 @@ public class TimelinePane extends JComponent implements ChangeListener {
 	 
 	 
 	 //	Remove the specified data objects and their associated display objects from our map.
-	 protected void removeFromDisplayMap(Collection dataObjectCollection){
-	 	Iterator iter = dataObjectCollection.iterator();
+	 protected void removeFromDisplayMap(Collection<TLState> dataObjectCollection){
+		Iterator<TLState> iter = dataObjectCollection.iterator();
 	 	while (iter.hasNext()){
 	 		DisplayedState dObj = getDisplayedStateFromState((TLState)iter.next());
 	 		Debug.assertOnError(iDisplayMap.remove(dObj) != null);
@@ -163,10 +163,10 @@ public class TimelinePane extends JComponent implements ChangeListener {
 	 	//	function.  Thus, we use a lot of memory and CPU time.  If this becomes something
 	 	//	that is done frequently, we should accept the memory penalty of using iDisplayMap 
 	 	//	to hold a bi-directional mapping.
-	 	Set entrySet = iDisplayMap.entrySet();
-	 	Iterator iter = entrySet.iterator();
+		Set<Map.Entry<DisplayedState, TLState>> entrySet = iDisplayMap.entrySet();
+		Iterator<Map.Entry<DisplayedState, TLState>> iter = entrySet.iterator();
 	 	while (iter.hasNext()){
-	 		Map.Entry entry = (Map.Entry)iter.next();
+			Map.Entry<DisplayedState, TLState> entry = iter.next();
 	 		if (entry.getValue().equals(state))
 	 			return (DisplayedState) entry.getKey();
 	 	}
@@ -179,7 +179,7 @@ public class TimelinePane extends JComponent implements ChangeListener {
 	protected void computeObjectDimensions(){
 
 		//	Once around for each element in the display list.
-		Iterator displayListIter = iDisplayMap.keySet().iterator();
+		Iterator<DisplayedState> displayListIter = iDisplayMap.keySet().iterator();
 		while (displayListIter.hasNext()){
 			
 			//	Get the next DisplayedObject, and tell it to update its dimensions..
@@ -233,7 +233,7 @@ public class TimelinePane extends JComponent implements ChangeListener {
 		//	If the edit was adding or removing states, update our display map.
 		if (ev instanceof StateAddDeleteChange){
 			StateAddDeleteChange event = (StateAddDeleteChange)ev;
-			Set affectedStates = event.getAffectedStates();
+			Set<TLState> affectedStates = event.getAffectedStates();
 			if (event.isDeleting())
 				this.removeFromDisplayMap(affectedStates);
 			else

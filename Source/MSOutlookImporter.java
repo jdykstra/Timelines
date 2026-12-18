@@ -45,7 +45,7 @@ class MSOutlookImporter extends Object implements Importer {
 	
 	//	Parse the input file into an Set of TLStates.  Return null on error, which has already been reported
 	//	to the user.
-	public Set importFromFile(TLDocument doc, File file) throws IOException {
+	public Set<TLState> importFromFile(TLDocument doc, File file) throws IOException {
 	
 		//	Ask the user for a beginning and ending date.  All imported events completely outside this window will
 		//	be discarded.
@@ -55,7 +55,7 @@ class MSOutlookImporter extends Object implements Importer {
 		
 		DefinedCategorySet definedCategories = doc.getDefinedCategories();
 		TabDelimitedFileParser parser = new TabDelimitedFileParser(file, MAXIMUM_FIELDS);
-		Set newStates = new HashSet();
+		Set<TLState> newStates = new HashSet<>();
 		
 		//	Iterate through all records in the input file.
 		String[] fields = null;

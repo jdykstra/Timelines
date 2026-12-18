@@ -65,8 +65,8 @@ class TLWindow extends JFrame  implements ChangeListener {
 	protected JMenu iCategoryMenu;					//	The category menu
 	protected TimelinePane iTLPane;					//	Pane displaying data
 	protected DragPane iDragPane;					//	Pane used for dragging (and other commands)
-	protected Set iShownCategories;					//	Categories currently shown
-	protected Set iCategoryMenuItems;				//	All category menu items
+	protected Set<Category> iShownCategories;					//	Categories currently shown
+	protected Set<JMenuItem> iCategoryMenuItems;				//	All category menu items
 	protected ButtonGroup iToolButtonGroup;			//	The button group for tools
 	protected JToggleButton iSelectTool;			//	The select tool button
 	protected int iCurrentCursorTool=INITIAL_CURSOR_TOOL;		//	SELECT_TOOL or CREATE_TOOL
@@ -76,7 +76,7 @@ class TLWindow extends JFrame  implements ChangeListener {
 	public TimePositionMapping getTimePositionMapping()		{ return iTPM;					}
 	public Selection getSelection()						{ return iDragPane.getSelection();	}
 	public ActionManager getActionManager()				{ return iAM;					}
-	public Set getShownCategories()						{ return iShownCategories;			}
+	public Set<Category> getShownCategories()						{ return iShownCategories;			}
 	public int getCurrentCursorTool()					{  return iCurrentCursorTool;		}
 
 	
@@ -103,7 +103,7 @@ class TLWindow extends JFrame  implements ChangeListener {
 							initialState.iCyclicYear);
 		
 		//	Initialize the shown categories to be those in the saved window state.
-		iShownCategories = new HashSet(initialState.iShownCats.getAsSet());
+		iShownCategories = new HashSet<>(initialState.iShownCats.getAsSet());
 		
 		//	Set our size and position on the screen according to the saved state.
 		setLocation(initialState.iWinPosition);
@@ -233,13 +233,13 @@ class TLWindow extends JFrame  implements ChangeListener {
 		categoryMenu.add(new JSeparator());
 		
 		//	Enable the "show all" commands according to the current shown categories.
-		Set definedCategories = iDoc.getDefinedCategories();
+		Set<Category> definedCategories = iDoc.getDefinedCategories();
 		iCategoryShowAll.setEnabled(!iShownCategories.equals(definedCategories));
 		iCategoryShowNone.setEnabled(iShownCategories.size() > 0);
 
 		//	Build the part of the menu that contains the individual category names as checkbox menu items.
-		iCategoryMenuItems = new HashSet();
-		Iterator iter = definedCategories.iterator();
+		iCategoryMenuItems = new HashSet<>();
+		Iterator<Category> iter = definedCategories.iterator();
 		while (iter.hasNext()){
 			Category cat = (Category)iter.next();
 			LabelInfo li = cat.getLabelInfo();
@@ -437,11 +437,11 @@ class TLWindow extends JFrame  implements ChangeListener {
 	//	Select the specified states (discarding any previous selection), and scroll
 	//	the window to show them.  If the states cover a wider range than can be
 	//	shown in the window, it is centered on the range.
-	public void select(Collection states){
+	public void select(Collection<TLState> states){
 		ConcreteTimePeriod coveredPeriod = null;
 		Selection selection = getSelection();
 		selection.clear();
-		Iterator iter = states.iterator();
+		Iterator<TLState> iter = states.iterator();
 		while (iter.hasNext()){
 			TLState state = (TLState)iter.next();
 			if (coveredPeriod == null)
@@ -461,7 +461,7 @@ class TLWindow extends JFrame  implements ChangeListener {
 		//	The loop is designed assuming that in general, the numbers of categories a state
 		//	belongs to will be less than the number of shown categories.
 		//	We special-case states that are members of zero categories, and always display them.
-		Iterator iter = state.getCategories().getAsSet().iterator();
+		Iterator<Category> iter = state.getCategories().getAsSet().iterator();
 		boolean shown = !iter.hasNext();
 		while (!shown && iter.hasNext())
 			shown = iShownCategories.contains(iter.next());
@@ -483,7 +483,7 @@ class TLWindow extends JFrame  implements ChangeListener {
 	
 	//	Set the "shown" state of all categories in the menu to either true or false.
 	protected void setAllCategoryMenuItems(boolean show){
-		Iterator iter = iCategoryMenuItems.iterator();
+		Iterator<JMenuItem> iter = iCategoryMenuItems.iterator();
 		while (iter.hasNext()){
 			JCheckBoxMenuItem mi = (JCheckBoxMenuItem)iter.next();
 			mi.setSelected(show);
@@ -576,7 +576,7 @@ class TLWindow extends JFrame  implements ChangeListener {
 		}
 		else if (ev instanceof StateAddDeleteChange){
 			StateAddDeleteChange event = (StateAddDeleteChange)ev;
-			Set affectedStates = event.getAffectedStates();
+			Set<TLState> affectedStates = event.getAffectedStates();
 
 			//	If the edit deleted states, make sure that none of them are in the selection.
 			if (event.isDeleting())
@@ -678,7 +678,7 @@ class TLWindow extends JFrame  implements ChangeListener {
 		public void actionPerformed(ActionEvent e) {
 			try {
 				super.actionPerformed(e);
-				Set affectedStates = getSelection().getStates();
+				Set<TLState> affectedStates = getSelection().getStates();
 				AddDeleteStateEdit edit = new AddDeleteStateEdit(affectedStates, true);
 				iDoc.executeEdit(edit);
 				//	??	When clipboard is implemented, put the cut states into the clipboard.
@@ -737,7 +737,7 @@ class TLWindow extends JFrame  implements ChangeListener {
 		public void actionPerformed(ActionEvent e) {
 			try {
 				super.actionPerformed(e);
-				Set affectedStates = getSelection().getStates();
+				Set<TLState> affectedStates = getSelection().getStates();
 				AddDeleteStateEdit edit = new AddDeleteStateEdit(affectedStates, true);
 				iDoc.executeEdit(edit);
 			}
@@ -891,7 +891,7 @@ class TLWindow extends JFrame  implements ChangeListener {
 				
 				TLState newState = StateAttributeDialog.doDialog(iDoc, TLWindow.this, null);
 				if (newState != null){
-					Set affectedStateSet = new HashSet();
+					Set<TLState> affectedStateSet = new HashSet<>();
 					affectedStateSet.add(newState);
 					
 					AddDeleteStateEdit e = new AddDeleteStateEdit(affectedStateSet, false);
@@ -918,7 +918,7 @@ class TLWindow extends JFrame  implements ChangeListener {
 				
 				//	Get the state which is currently selected.
 				//	??	Is it useful for this to handle multiple states in the selection?
-				Iterator iter = TLWindow.this.getSelection().iterator();
+				Iterator<DisplayedState> iter = TLWindow.this.getSelection().iterator();
 				DisplayedState dobj = (DisplayedState)iter.next();
 				TLState selectedState = dobj.getState();
 				
@@ -948,7 +948,7 @@ class TLWindow extends JFrame  implements ChangeListener {
 	protected void completeCategoryCommand(){
 
 		//	Enable the "show all" commands according to the current shown categories.
-		Set definedCategories = iDoc.getDefinedCategories();
+		Set<Category> definedCategories = iDoc.getDefinedCategories();
 		iCategoryShowAll.setEnabled(!iShownCategories.equals(definedCategories));
 		iCategoryShowNone.setEnabled(iShownCategories.size() > 0);
 		
@@ -966,7 +966,7 @@ class TLWindow extends JFrame  implements ChangeListener {
 				//	We figure out which menu item was selected by matching its Action's name to the
 				//	category names.
 				String name = e.	getActionCommand();
-				Iterator iter = TLWindow.this.iDoc.getDefinedCategories().iterator();
+				Iterator<Category> iter = TLWindow.this.iDoc.getDefinedCategories().iterator();
 				Category cat = null;
 				while (iter.hasNext()){
 					cat = (Category)iter.next();

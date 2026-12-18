@@ -4,6 +4,6 @@ import java.io.*;
 import java.util.*;
 
 interface Importer  {
-	public Set importFromFile(TLDocument doc, File file) throws IOException;
+	public Set<TLState> importFromFile(TLDocument doc, File file) throws IOException;
 }
 
